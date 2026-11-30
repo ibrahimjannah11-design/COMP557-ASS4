@@ -1,0 +1,81 @@
+{
+  "resolution": [960, 540],
+  "AA_jitter": true,
+  "AA_samples": 32,
+  "ambient": [0.1, 0.1, 0.1],
+  "camera": {
+    "position": [0.0, 4.0, 6.0],
+    "lookAt": [0.0, 2.0, 0.0],
+    "up": [0.0, 1.0, 0.0],
+    "fovy": 45.0
+  },
+  "textures": [
+    { "name": "checkerboard", "filepath": "./textures/black-white-2x2.png" }
+  ],
+  "materials": [
+    {
+      "name": "blue",
+      "diffuse": [0, 0, 1],
+      "specular": [0.5, 0.5, 0.5],
+      "shininess": 16
+    },
+    {
+      "name": "red",
+      "diffuse": [1, 0, 0],
+      "specular": [0.5, 0.5, 0.5],
+      "shininess": 50,
+      "reflectivity": 0,
+      "transparency" : 1,
+      "ior": 1.5
+    },
+    {
+      "name": "bw",
+      "texture": "checkerboard",
+      "specular": [0.0, 0.0, 0.0],
+      "shininess": 0,
+      "reflectivity": 0.5
+    }
+  ],
+  "objects": [
+    {
+      "name": "plane",
+      "type": "plane",
+      "normal": [0.0, 1.0, 0.0],
+      "position": [0.0, 0.0, 0.0],
+      "material": "bw"
+    },
+    {
+      "name": "sphere0",
+      "type": "sphere",
+      "radius": 1.1,
+      "position": [-1.0, 1.1, -1.0],
+      "material": "red"
+    },
+    {
+      "name": "sphere1",
+      "type": "sphere",
+      "radius": 0.5,
+      "position": [0.5, 0.5, -0.5],
+      "scale": [1.0, 1.0, 1.0],
+      "material": "blue"
+    }
+  ],
+  "lights": [
+    {
+      "name": "light1",
+      "type": "point",
+      "position": [10, 5, 10],
+      "colour": [0.8, 0.2, 0.2],
+      "attenuation": [1, 0, 0],
+      "power": 300
+    },
+    {
+      "name": "light2",
+      "type": "point",
+      "position": [-10, 10, 2],
+      "colour": [0.8, 0.8, 0.8],
+      "attenuation": [1, 0, 0],
+      "power": 300
+    }
+  ]
+}
