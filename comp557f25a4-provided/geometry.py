@@ -180,6 +180,15 @@ def intersectAABox(aabox: AABox, ray: Ray, t_min: float, t_max: float) -> Inters
             else:
                 hit.normal = tm.vec3(0.0,0.0,1.0)
 
+    #added for textures for mirro  r frames
+    if hit.is_hit:
+        p = hit.position
+        if ti.abs(hit.normal.x) > 0.5:
+            hit.texture_coords = tm.vec3(p.z * 0.5, p.y * 0.5, 0.0)
+        elif ti.abs(hit.normal.y) > 0.5:
+            hit.texture_coords = tm.vec3(p.x * 0.5, p.z * 0.5, 0.0)
+        else:
+            hit.texture_coords = tm.vec3(p.x * 0.5, p.y * 0.5, 0.0)
 
     # Added for Objective 4
     hit = changeIntersectFrame(hit, aabox.M, aabox.M_inv)

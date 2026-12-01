@@ -325,8 +325,10 @@ class Scene:
                 material = self.material_field[intersect_mirror.mat]
 
                 n = tm.normalize(intersect_mirror.normal)
-
-                local = self.local_shading(intersect_mirror, reflect_ray)
+                shade_hit = intersect_mirror    #used only here (hence shallow cpoy)
+                if (tm.dot(reflect_ray.direction, n) > 0):
+                    shade_hit.normal = -n
+                local = self.local_shading(shade_hit, reflect_ray)
 
                 if (material.transparency != 0):
                     local *= (1-material.transparency)

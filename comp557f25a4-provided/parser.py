@@ -329,11 +329,13 @@ def load_instance(geometry, node_by_name):
     for obj_type, obj in node:
         if obj is not None:
             if obj_type == "sphere":
-                new_obj = geom.Sphere(obj.material_id, obj.position, obj.radius, M @ obj.M, obj.M_inv @ M_inv )                                      
+                new_obj = geom.Sphere(obj.material_id, obj.radius, M @ obj.M, obj.M_inv @ M_inv, obj.velocity)
+                #new_obj = geom.Sphere(obj.material_id, obj.position, obj.radius, M @ obj.M, obj.M_inv @ M_inv )                                      
             elif obj_type == "quadric":
                 new_obj = geom.Quadric(obj.material_id, obj.sq, obj.lin, obj.g, obj.ymin, obj.ymax, obj.velocity, M @ obj.M, obj.M_inv @ M_inv)
             elif obj_type == "plane":
-                new_obj = geom.Plane(obj.material_id, obj.position, obj.normal, M @ obj.M, obj.M_inv @ M_inv )            
+                new_obj = geom.Plane(obj.material_id, obj.normal, M @ obj.M, obj.M_inv @ M_inv)
+                #new_obj = geom.Plane(obj.material_id, obj.position, obj.normal, M @ obj.M, obj.M_inv @ M_inv )            
             elif obj_type == "box":
                 new_obj = geom.AABox(obj.material_id, obj.minpos, obj.maxpos, M @ obj.M, obj.M_inv @ M_inv )  
             elif obj_type == "mesh":
